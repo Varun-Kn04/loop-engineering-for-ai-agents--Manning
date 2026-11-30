@@ -1,0 +1,35 @@
+{
+  "run_id": "run_002",
+  "customer_scope": "customer_acme",
+  "outcome": "FAILED",
+  "mapping": {
+    "status": "VALID",
+    "fields": {
+      "signup_date": "signup_date"
+    }
+  },
+  "records": [
+    {
+      "record_id": "r201",
+      "status": "FAILED",
+      "fields": {
+        "signup_date": "unknown"
+      },
+      "failure": {
+        "type": "INVALID_VALUE",
+        "field": "signup_date"
+      }
+    },
+    {
+      "record_id": "r202",
+      "status": "FAILED",
+      "fields": {
+        "signup_date": "not-a-date"
+      },
+      "failure": {
+        "type": "INVALID_VALUE",
+        "field": "signup_date"
+      }
+    }
+  ]
+}

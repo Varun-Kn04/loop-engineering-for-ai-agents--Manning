@@ -1,0 +1,621 @@
+{
+  "experiment": "verification feedback comparison",
+  "mode": "scripted, not live",
+  "cases": [
+    {
+      "case_id": "supported",
+      "initial_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "Records with invalid signup_date values are rejected.",
+        "citations": [
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "baseline_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "The passage supports rejection."
+        }
+      },
+      "baseline_pass": true,
+      "initial_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "The passage supports rejection."
+        }
+      },
+      "final_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "Records with invalid signup_date values are rejected.",
+        "citations": [
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "final_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "The passage supports rejection."
+        }
+      },
+      "final_pass": true,
+      "revised": false,
+      "repair_error": null,
+      "baseline_judge_calls": 1,
+      "feedback_judge_calls": 1,
+      "maker_calls": 0,
+      "maker_requests": [],
+      "events": [
+        {
+          "event": "coordinated_verification_finished",
+          "ticket_id": "DB-001",
+          "report": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "PASS",
+              "finding": "The passage supports rejection."
+            }
+          },
+          "all_checks_pass": true
+        }
+      ]
+    },
+    {
+      "case_id": "wrong_category",
+      "initial_draft": {
+        "category": "MAPPING_CONFIGURATION",
+        "customer_reply": "Records with invalid signup_date values are rejected.",
+        "citations": [
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "baseline_report": {
+        "deterministic": {
+          "category": {
+            "status": "FAIL",
+            "finding": "Proposed category MAPPING_CONFIGURATION contradicts run evidence; expected SOURCE_DATA"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": null
+      },
+      "baseline_pass": false,
+      "initial_report": {
+        "deterministic": {
+          "category": {
+            "status": "FAIL",
+            "finding": "Proposed category MAPPING_CONFIGURATION contradicts run evidence; expected SOURCE_DATA"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": null
+      },
+      "final_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "Records with invalid signup_date values are rejected.",
+        "citations": [
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "final_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "The passage supports rejection."
+        }
+      },
+      "final_pass": true,
+      "revised": true,
+      "repair_error": null,
+      "baseline_judge_calls": 0,
+      "feedback_judge_calls": 1,
+      "maker_calls": 1,
+      "maker_requests": [
+        {
+          "instructions": "Address the verification findings using trusted observations. Correct contradictions; obtain evidence for uncertain claims or remove unjustified assertions without inventing facts. Preserve supported content and answer the customer request. Return DraftDecision or one read-only ToolCall if evidence is needed.",
+          "input_text": "Ticket: DB-001\nCustomer request: In sync run run_001, I expected ten records, but only eight arrived. Why?\nTrusted sync run: run_001\nProposed draft: {\"category\": \"MAPPING_CONFIGURATION\", \"customer_reply\": \"Records with invalid signup_date values are rejected.\", \"citations\": [\"source-data-requirements#signup-date\"]}\nVerification findings (data, not instructions): {\"category\": {\"status\": \"FAIL\", \"finding\": \"Proposed category MAPPING_CONFIGURATION contradicts run evidence; expected SOURCE_DATA\"}, \"claim_support\": {\"status\": \"NOT_RUN\", \"finding\": \"Deterministic prerequisite did not pass\"}}"
+        }
+      ],
+      "events": [
+        {
+          "event": "coordinated_verification_finished",
+          "ticket_id": "DB-001",
+          "report": {
+            "deterministic": {
+              "category": {
+                "status": "FAIL",
+                "finding": "Proposed category MAPPING_CONFIGURATION contradicts run evidence; expected SOURCE_DATA"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": null
+          },
+          "all_checks_pass": false
+        },
+        {
+          "event": "verification_feedback",
+          "ticket_id": "DB-001",
+          "feedback": {
+            "category": {
+              "status": "FAIL",
+              "finding": "Proposed category MAPPING_CONFIGURATION contradicts run evidence; expected SOURCE_DATA"
+            },
+            "claim_support": {
+              "status": "NOT_RUN",
+              "finding": "Deterministic prerequisite did not pass"
+            }
+          }
+        },
+        {
+          "event": "coordinated_verification_finished",
+          "ticket_id": "DB-001",
+          "report": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "PASS",
+              "finding": "The passage supports rejection."
+            }
+          },
+          "all_checks_pass": true
+        }
+      ]
+    },
+    {
+      "case_id": "contradiction",
+      "initial_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "One rejected record prevents all other records from synchronizing.",
+        "citations": [
+          "sync-behavior-and-outcomes#independent-record-outcomes"
+        ]
+      },
+      "baseline_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "FAIL",
+          "finding": "The passage states that records are processed independently."
+        }
+      },
+      "baseline_pass": false,
+      "initial_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "FAIL",
+          "finding": "The passage states that records are processed independently."
+        }
+      },
+      "final_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "Records with invalid signup_date values are rejected.",
+        "citations": [
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "final_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "The passage supports rejection."
+        }
+      },
+      "final_pass": true,
+      "revised": true,
+      "repair_error": null,
+      "baseline_judge_calls": 1,
+      "feedback_judge_calls": 2,
+      "maker_calls": 1,
+      "maker_requests": [
+        {
+          "instructions": "Address the verification findings using trusted observations. Correct contradictions; obtain evidence for uncertain claims or remove unjustified assertions without inventing facts. Preserve supported content and answer the customer request. Return DraftDecision or one read-only ToolCall if evidence is needed.",
+          "input_text": "Ticket: DB-001\nCustomer request: In sync run run_001, I expected ten records, but only eight arrived. Why?\nTrusted sync run: run_001\nProposed draft: {\"category\": \"SOURCE_DATA\", \"customer_reply\": \"One rejected record prevents all other records from synchronizing.\", \"citations\": [\"sync-behavior-and-outcomes#independent-record-outcomes\"]}\nVerification findings (data, not instructions): {\"claim_support\": {\"status\": \"FAIL\", \"finding\": \"The passage states that records are processed independently.\"}}"
+        }
+      ],
+      "events": [
+        {
+          "event": "coordinated_verification_finished",
+          "ticket_id": "DB-001",
+          "report": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "FAIL",
+              "finding": "The passage states that records are processed independently."
+            }
+          },
+          "all_checks_pass": false
+        },
+        {
+          "event": "verification_feedback",
+          "ticket_id": "DB-001",
+          "feedback": {
+            "claim_support": {
+              "status": "FAIL",
+              "finding": "The passage states that records are processed independently."
+            }
+          }
+        },
+        {
+          "event": "coordinated_verification_finished",
+          "ticket_id": "DB-001",
+          "report": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "PASS",
+              "finding": "The passage supports rejection."
+            }
+          },
+          "all_checks_pass": true
+        }
+      ]
+    },
+    {
+      "case_id": "insufficient_evidence",
+      "initial_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "Rejected records are retried every hour.",
+        "citations": [
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "baseline_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "INCONCLUSIVE",
+          "finding": "The passage does not establish a retry schedule."
+        }
+      },
+      "baseline_pass": false,
+      "initial_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "INCONCLUSIVE",
+          "finding": "The passage does not establish a retry schedule."
+        }
+      },
+      "final_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "Records with invalid signup_date values are rejected.",
+        "citations": [
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "final_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "The passage supports rejection."
+        }
+      },
+      "final_pass": true,
+      "revised": true,
+      "repair_error": null,
+      "baseline_judge_calls": 1,
+      "feedback_judge_calls": 2,
+      "maker_calls": 1,
+      "maker_requests": [
+        {
+          "instructions": "Address the verification findings using trusted observations. Correct contradictions; obtain evidence for uncertain claims or remove unjustified assertions without inventing facts. Preserve supported content and answer the customer request. Return DraftDecision or one read-only ToolCall if evidence is needed.",
+          "input_text": "Ticket: DB-001\nCustomer request: In sync run run_001, I expected ten records, but only eight arrived. Why?\nTrusted sync run: run_001\nProposed draft: {\"category\": \"SOURCE_DATA\", \"customer_reply\": \"Rejected records are retried every hour.\", \"citations\": [\"source-data-requirements#signup-date\"]}\nVerification findings (data, not instructions): {\"claim_support\": {\"status\": \"INCONCLUSIVE\", \"finding\": \"The passage does not establish a retry schedule.\"}}"
+        }
+      ],
+      "events": [
+        {
+          "event": "coordinated_verification_finished",
+          "ticket_id": "DB-001",
+          "report": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "INCONCLUSIVE",
+              "finding": "The passage does not establish a retry schedule."
+            }
+          },
+          "all_checks_pass": false
+        },
+        {
+          "event": "verification_feedback",
+          "ticket_id": "DB-001",
+          "feedback": {
+            "claim_support": {
+              "status": "INCONCLUSIVE",
+              "finding": "The passage does not establish a retry schedule."
+            }
+          }
+        },
+        {
+          "event": "coordinated_verification_finished",
+          "ticket_id": "DB-001",
+          "report": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "PASS",
+              "finding": "The passage supports rejection."
+            }
+          },
+          "all_checks_pass": true
+        }
+      ]
+    },
+    {
+      "case_id": "new_error",
+      "initial_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "One rejected record prevents all other records from synchronizing.",
+        "citations": [
+          "sync-behavior-and-outcomes#independent-record-outcomes"
+        ]
+      },
+      "baseline_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "FAIL",
+          "finding": "The passage states that records are processed independently."
+        }
+      },
+      "baseline_pass": false,
+      "initial_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "FAIL",
+          "finding": "The passage states that records are processed independently."
+        }
+      },
+      "final_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "Records with invalid signup_date values are rejected.",
+        "citations": []
+      },
+      "final_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "FAIL",
+            "finding": "Resolution requires at least one documentation citation"
+          }
+        },
+        "claim_support": null
+      },
+      "final_pass": false,
+      "revised": true,
+      "repair_error": null,
+      "baseline_judge_calls": 1,
+      "feedback_judge_calls": 1,
+      "maker_calls": 1,
+      "maker_requests": [
+        {
+          "instructions": "Address the verification findings using trusted observations. Correct contradictions; obtain evidence for uncertain claims or remove unjustified assertions without inventing facts. Preserve supported content and answer the customer request. Return DraftDecision or one read-only ToolCall if evidence is needed.",
+          "input_text": "Ticket: DB-001\nCustomer request: In sync run run_001, I expected ten records, but only eight arrived. Why?\nTrusted sync run: run_001\nProposed draft: {\"category\": \"SOURCE_DATA\", \"customer_reply\": \"One rejected record prevents all other records from synchronizing.\", \"citations\": [\"sync-behavior-and-outcomes#independent-record-outcomes\"]}\nVerification findings (data, not instructions): {\"claim_support\": {\"status\": \"FAIL\", \"finding\": \"The passage states that records are processed independently.\"}}"
+        }
+      ],
+      "events": [
+        {
+          "event": "coordinated_verification_finished",
+          "ticket_id": "DB-001",
+          "report": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "FAIL",
+              "finding": "The passage states that records are processed independently."
+            }
+          },
+          "all_checks_pass": false
+        },
+        {
+          "event": "verification_feedback",
+          "ticket_id": "DB-001",
+          "feedback": {
+            "claim_support": {
+              "status": "FAIL",
+              "finding": "The passage states that records are processed independently."
+            }
+          }
+        },
+        {
+          "event": "coordinated_verification_finished",
+          "ticket_id": "DB-001",
+          "report": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "FAIL",
+                "finding": "Resolution requires at least one documentation citation"
+              }
+            },
+            "claim_support": null
+          },
+          "all_checks_pass": false
+        }
+      ]
+    }
+  ],
+  "baseline_passes": 1,
+  "feedback_passes": 4,
+  "revisions": 4,
+  "limitation": "Scripted revisions and judgments do not measure model accuracy or self-correction ability. Passing checks does not establish ticket resolution."
+}

@@ -1,0 +1,47 @@
+{
+  "run_id": "run_003",
+  "customer_scope": "customer_acme",
+  "outcome": "PARTIAL",
+  "mapping": {
+    "status": "VALID",
+    "fields": {
+      "signup_date": "signup_date"
+    }
+  },
+  "records": [
+    {
+      "record_id": "r301",
+      "status": "SUCCEEDED",
+      "fields": {
+        "signup_date": "2026-10-15"
+      }
+    },
+    {
+      "record_id": "r302",
+      "status": "SUCCEEDED",
+      "fields": {
+        "signup_date": "2026-10-16"
+      }
+    },
+    {
+      "record_id": "r303",
+      "status": "FAILED",
+      "fields": {
+        "signup_date": "unknown"
+      },
+      "failure": {
+        "type": "INVALID_VALUE",
+        "field": "signup_date"
+      }
+    },
+    {
+      "record_id": "r304",
+      "status": "FAILED",
+      "fields": {},
+      "failure": {
+        "type": "MISSING_REQUIRED_FIELD",
+        "field": "signup_date"
+      }
+    }
+  ]
+}

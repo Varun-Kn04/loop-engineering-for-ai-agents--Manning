@@ -1,8 +1,8 @@
-# loop-engineering-for-ai-agents--Manning
+# Loop Engineering for AI Agents
 
 **Building AI agents that finish the job**
 
-Companion source code for the book *Loop Engineering for AI Agents*, published by Manning Publications.
+Companion source code for the book *Loop Engineering for AI Agents* from Manning Publications.
 
 ## About this repository
 
