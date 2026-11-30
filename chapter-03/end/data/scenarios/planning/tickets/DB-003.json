@@ -1,6 +1,0 @@
-{
-  "ticket_id": "DB-003",
-  "customer_scope": "customer_acme",
-  "customer_request": "In run_003, four records were sent but only two arrived. Explain both rejected records and whether the two successful records were affected.",
-  "sync_run_id": "run_003"
-}

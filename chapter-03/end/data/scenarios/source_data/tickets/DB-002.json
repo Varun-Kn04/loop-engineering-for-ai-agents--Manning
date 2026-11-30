@@ -1,6 +1,0 @@
-{
-  "ticket_id": "DB-002",
-  "customer_scope": "customer_acme",
-  "customer_request": "In run_002, neither of my two records arrived. What caused the failures?",
-  "sync_run_id": "run_002"
-}
