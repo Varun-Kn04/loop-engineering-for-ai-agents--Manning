@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loop-engineering-book"
+version = "0.1.0"
+description = "Reference implementation for Loop Engineering for AI Agents"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+# Optional SDK for live OpenAI examples. Use the SDK and adapter for your chosen provider.
+openai = ["openai>=1.100,<3"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

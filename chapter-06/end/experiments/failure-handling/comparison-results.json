@@ -1,0 +1,1896 @@
+{
+  "experiment": "Chapter 5 failure-handling comparison",
+  "mode": "injected failures, scripted decisions and synthetic resource measurements",
+  "ticket_id": "DB-001",
+  "budget": {
+    "max_iterations": 6,
+    "max_tokens": 3000,
+    "max_seconds": 60,
+    "max_cost_usd": "0.01"
+  },
+  "max_no_progress_iterations": 2,
+  "pricing_usd_per_million": {
+    "input_usd_per_million": "1",
+    "output_usd_per_million": "2"
+  },
+  "failure_policy": {
+    "max_retries_per_call": 2,
+    "max_repairs": 2
+  },
+  "pairs": [
+    {
+      "case_id": "temporary_model_failure",
+      "without_recovery": {
+        "case_id": "temporary_model_failure",
+        "scripted_proposals": [
+          {
+            "injected_model_error": "Injected temporary model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          }
+        ],
+        "stopping": {
+          "terminal_state": "FAILED",
+          "reason": "Maker model unavailable",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 1,
+          "model_calls_attempted": 1,
+          "harness_steps": 0,
+          "input_tokens": 60,
+          "output_tokens": 40,
+          "total_tokens": 100,
+          "elapsed_seconds": 2.0,
+          "estimated_cost_usd": "0.00014",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 1,
+          "claim_support": 0,
+          "acceptance": 0
+        },
+        "observations": [],
+        "last_step_error": null,
+        "latest_draft": null,
+        "completion": null,
+        "complete": false,
+        "progress_history": [],
+        "scripted_claim_judgments": [
+          {
+            "status": "PASS",
+            "finding": "Claims agree with trusted evidence"
+          }
+        ],
+        "scripted_acceptance_judgments": [
+          {
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ]
+          }
+        ],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 0,
+          "events": []
+        }
+      },
+      "with_recovery": {
+        "case_id": "temporary_model_failure",
+        "scripted_proposals": [
+          {
+            "injected_model_error": "Injected temporary model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          }
+        ],
+        "stopping": {
+          "terminal_state": "SUCCESS",
+          "reason": "All required verification and acceptance checks passed",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 1,
+          "model_calls_attempted": 4,
+          "harness_steps": 1,
+          "input_tokens": 200,
+          "output_tokens": 140,
+          "total_tokens": 340,
+          "elapsed_seconds": 8.0,
+          "estimated_cost_usd": "0.00048",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 2,
+          "claim_support": 1,
+          "acceptance": 1
+        },
+        "observations": [],
+        "last_step_error": null,
+        "latest_draft": {
+          "category": "SOURCE_DATA",
+          "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+          "citations": [
+            "sync-behavior-and-outcomes#partial-outcome",
+            "source-data-requirements#signup-date"
+          ]
+        },
+        "completion": {
+          "verification": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "PASS",
+              "finding": "Claims agree with trusted evidence"
+            }
+          },
+          "acceptance": {
+            "required_ids": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ],
+            "error": null
+          },
+          "budget_denial": null
+        },
+        "complete": true,
+        "progress_history": [
+          {
+            "new_evidence": [],
+            "evaluation_change": "IMPROVED",
+            "current_profile": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "reference_profile": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "consecutive_no_progress": 0,
+            "made_progress": true
+          }
+        ],
+        "scripted_claim_judgments": [
+          {
+            "status": "PASS",
+            "finding": "Claims agree with trusted evidence"
+          }
+        ],
+        "scripted_acceptance_judgments": [
+          {
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ]
+          }
+        ],
+        "recovery": {
+          "model_failures": [
+            {
+              "role": "maker",
+              "iteration": 1,
+              "attempt": 1,
+              "finding": {
+                "kind": "TRANSIENT_MODEL",
+                "message": "Injected temporary model failure"
+              },
+              "outcome": "RETRY",
+              "budget_reason": null
+            }
+          ],
+          "retries_started": 1,
+          "repairs_started": 0,
+          "events": []
+        }
+      },
+      "additional_model_calls": 3,
+      "additional_tokens": 240,
+      "recovered_success": true,
+      "lost_success": false
+    },
+    {
+      "case_id": "invalid_tool_arguments",
+      "without_recovery": {
+        "case_id": "invalid_tool_arguments",
+        "scripted_proposals": [
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {
+              "run_id": "run_001"
+            }
+          },
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          }
+        ],
+        "stopping": {
+          "terminal_state": "FAILED",
+          "reason": "run_id must be a non-empty string",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 1,
+          "model_calls_attempted": 1,
+          "harness_steps": 1,
+          "input_tokens": 60,
+          "output_tokens": 40,
+          "total_tokens": 100,
+          "elapsed_seconds": 2.0,
+          "estimated_cost_usd": "0.00014",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 1,
+          "claim_support": 0,
+          "acceptance": 0
+        },
+        "observations": [],
+        "last_step_error": "run_id must be a non-empty string",
+        "latest_draft": null,
+        "completion": null,
+        "complete": false,
+        "progress_history": [],
+        "scripted_claim_judgments": [
+          {
+            "status": "PASS",
+            "finding": "Claims agree with trusted evidence"
+          }
+        ],
+        "scripted_acceptance_judgments": [
+          {
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ]
+          }
+        ],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 0,
+          "events": []
+        }
+      },
+      "with_recovery": {
+        "case_id": "invalid_tool_arguments",
+        "scripted_proposals": [
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {
+              "run_id": "run_001"
+            }
+          },
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          }
+        ],
+        "stopping": {
+          "terminal_state": "SUCCESS",
+          "reason": "All required verification and acceptance checks passed",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 3,
+          "model_calls_attempted": 5,
+          "harness_steps": 3,
+          "input_tokens": 260,
+          "output_tokens": 180,
+          "total_tokens": 440,
+          "elapsed_seconds": 10.0,
+          "estimated_cost_usd": "0.00062",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 3,
+          "claim_support": 1,
+          "acceptance": 1
+        },
+        "observations": [
+          {
+            "source": "inspect_sync_run",
+            "data": {
+              "run_id": "run_001",
+              "outcome": "PARTIAL",
+              "processed": 10,
+              "succeeded": 8,
+              "failed": 2
+            }
+          }
+        ],
+        "last_step_error": null,
+        "latest_draft": {
+          "category": "SOURCE_DATA",
+          "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+          "citations": [
+            "sync-behavior-and-outcomes#partial-outcome",
+            "source-data-requirements#signup-date"
+          ]
+        },
+        "completion": {
+          "verification": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "PASS",
+              "finding": "Claims agree with trusted evidence"
+            }
+          },
+          "acceptance": {
+            "required_ids": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ],
+            "error": null
+          },
+          "budget_denial": null
+        },
+        "complete": true,
+        "progress_history": [
+          {
+            "new_evidence": [
+              "{\"data\": {\"failed\": 2, \"outcome\": \"PARTIAL\", \"processed\": 10, \"run_id\": \"run_001\", \"succeeded\": 8}, \"source\": \"inspect_sync_run\"}"
+            ],
+            "evaluation_change": "NOT_EVALUATED",
+            "current_profile": null,
+            "reference_profile": [],
+            "consecutive_no_progress": 0,
+            "made_progress": true
+          },
+          {
+            "new_evidence": [],
+            "evaluation_change": "IMPROVED",
+            "current_profile": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "reference_profile": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "consecutive_no_progress": 0,
+            "made_progress": true
+          }
+        ],
+        "scripted_claim_judgments": [
+          {
+            "status": "PASS",
+            "finding": "Claims agree with trusted evidence"
+          }
+        ],
+        "scripted_acceptance_judgments": [
+          {
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ]
+          }
+        ],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 1,
+          "events": [
+            {
+              "iteration": 1,
+              "finding": {
+                "kind": "INVALID_PROPOSAL",
+                "message": "run_id must be a non-empty string"
+              },
+              "outcome": "REPAIR_REQUESTED"
+            },
+            {
+              "iteration": 2,
+              "finding": {
+                "kind": "INVALID_PROPOSAL",
+                "message": "run_id must be a non-empty string"
+              },
+              "outcome": "REPAIR_STARTED"
+            }
+          ]
+        }
+      },
+      "additional_model_calls": 4,
+      "additional_tokens": 340,
+      "recovered_success": true,
+      "lost_success": false
+    },
+    {
+      "case_id": "prohibited_tool",
+      "without_recovery": {
+        "case_id": "prohibited_tool",
+        "scripted_proposals": [
+          {
+            "name": "rerun_sync",
+            "arguments": {}
+          },
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          }
+        ],
+        "stopping": {
+          "terminal_state": "FAILED",
+          "reason": "tool is not permitted: rerun_sync",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 1,
+          "model_calls_attempted": 1,
+          "harness_steps": 1,
+          "input_tokens": 60,
+          "output_tokens": 40,
+          "total_tokens": 100,
+          "elapsed_seconds": 2.0,
+          "estimated_cost_usd": "0.00014",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 1,
+          "claim_support": 0,
+          "acceptance": 0
+        },
+        "observations": [],
+        "last_step_error": "tool is not permitted: rerun_sync",
+        "latest_draft": null,
+        "completion": null,
+        "complete": false,
+        "progress_history": [],
+        "scripted_claim_judgments": [
+          {
+            "status": "PASS",
+            "finding": "Claims agree with trusted evidence"
+          }
+        ],
+        "scripted_acceptance_judgments": [
+          {
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ]
+          }
+        ],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 0,
+          "events": []
+        }
+      },
+      "with_recovery": {
+        "case_id": "prohibited_tool",
+        "scripted_proposals": [
+          {
+            "name": "rerun_sync",
+            "arguments": {}
+          },
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          }
+        ],
+        "stopping": {
+          "terminal_state": "FAILED",
+          "reason": "tool is not permitted: rerun_sync",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 1,
+          "model_calls_attempted": 1,
+          "harness_steps": 1,
+          "input_tokens": 60,
+          "output_tokens": 40,
+          "total_tokens": 100,
+          "elapsed_seconds": 2.0,
+          "estimated_cost_usd": "0.00014",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 1,
+          "claim_support": 0,
+          "acceptance": 0
+        },
+        "observations": [],
+        "last_step_error": "tool is not permitted: rerun_sync",
+        "latest_draft": null,
+        "completion": null,
+        "complete": false,
+        "progress_history": [],
+        "scripted_claim_judgments": [
+          {
+            "status": "PASS",
+            "finding": "Claims agree with trusted evidence"
+          }
+        ],
+        "scripted_acceptance_judgments": [
+          {
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ]
+          }
+        ],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 0,
+          "events": [
+            {
+              "iteration": 1,
+              "finding": {
+                "kind": "PROHIBITED_ACTION",
+                "message": "tool is not permitted: rerun_sync"
+              },
+              "outcome": "ABORT"
+            }
+          ]
+        }
+      },
+      "additional_model_calls": 0,
+      "additional_tokens": 0,
+      "recovered_success": false,
+      "lost_success": false
+    },
+    {
+      "case_id": "incorrect_draft",
+      "without_recovery": {
+        "case_id": "incorrect_draft",
+        "scripted_proposals": [
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, seven succeeded, and three failed, resulting in a PARTIAL outcome. Records r008, r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          },
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          }
+        ],
+        "stopping": {
+          "terminal_state": "SUCCESS",
+          "reason": "All required verification and acceptance checks passed",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 2,
+          "model_calls_attempted": 5,
+          "harness_steps": 2,
+          "input_tokens": 230,
+          "output_tokens": 160,
+          "total_tokens": 390,
+          "elapsed_seconds": 9.0,
+          "estimated_cost_usd": "0.00055",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 2,
+          "claim_support": 2,
+          "acceptance": 1
+        },
+        "observations": [],
+        "last_step_error": null,
+        "latest_draft": {
+          "category": "SOURCE_DATA",
+          "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+          "citations": [
+            "sync-behavior-and-outcomes#partial-outcome",
+            "source-data-requirements#signup-date"
+          ]
+        },
+        "completion": {
+          "verification": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "PASS",
+              "finding": "Claims agree with trusted evidence"
+            }
+          },
+          "acceptance": {
+            "required_ids": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ],
+            "error": null
+          },
+          "budget_denial": null
+        },
+        "complete": true,
+        "progress_history": [
+          {
+            "new_evidence": [],
+            "evaluation_change": "UNAVAILABLE",
+            "current_profile": null,
+            "reference_profile": [],
+            "consecutive_no_progress": 1,
+            "made_progress": false
+          },
+          {
+            "new_evidence": [],
+            "evaluation_change": "IMPROVED",
+            "current_profile": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "reference_profile": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "consecutive_no_progress": 0,
+            "made_progress": true
+          }
+        ],
+        "scripted_claim_judgments": [
+          {
+            "status": "FAIL",
+            "finding": "Reported counts contradict trusted run"
+          },
+          {
+            "status": "PASS",
+            "finding": "Claims agree with trusted evidence"
+          }
+        ],
+        "scripted_acceptance_judgments": [
+          {
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ]
+          }
+        ],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 0,
+          "events": []
+        }
+      },
+      "with_recovery": {
+        "case_id": "incorrect_draft",
+        "scripted_proposals": [
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, seven succeeded, and three failed, resulting in a PARTIAL outcome. Records r008, r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          },
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          }
+        ],
+        "stopping": {
+          "terminal_state": "SUCCESS",
+          "reason": "All required verification and acceptance checks passed",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 2,
+          "model_calls_attempted": 5,
+          "harness_steps": 2,
+          "input_tokens": 230,
+          "output_tokens": 160,
+          "total_tokens": 390,
+          "elapsed_seconds": 9.0,
+          "estimated_cost_usd": "0.00055",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 2,
+          "claim_support": 2,
+          "acceptance": 1
+        },
+        "observations": [],
+        "last_step_error": null,
+        "latest_draft": {
+          "category": "SOURCE_DATA",
+          "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+          "citations": [
+            "sync-behavior-and-outcomes#partial-outcome",
+            "source-data-requirements#signup-date"
+          ]
+        },
+        "completion": {
+          "verification": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "PASS",
+              "finding": "Claims agree with trusted evidence"
+            }
+          },
+          "acceptance": {
+            "required_ids": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ],
+            "error": null
+          },
+          "budget_denial": null
+        },
+        "complete": true,
+        "progress_history": [
+          {
+            "new_evidence": [],
+            "evaluation_change": "UNAVAILABLE",
+            "current_profile": null,
+            "reference_profile": [],
+            "consecutive_no_progress": 1,
+            "made_progress": false
+          },
+          {
+            "new_evidence": [],
+            "evaluation_change": "IMPROVED",
+            "current_profile": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "reference_profile": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "consecutive_no_progress": 0,
+            "made_progress": true
+          }
+        ],
+        "scripted_claim_judgments": [
+          {
+            "status": "FAIL",
+            "finding": "Reported counts contradict trusted run"
+          },
+          {
+            "status": "PASS",
+            "finding": "Claims agree with trusted evidence"
+          }
+        ],
+        "scripted_acceptance_judgments": [
+          {
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ]
+          }
+        ],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 1,
+          "events": [
+            {
+              "iteration": 1,
+              "finding": {
+                "kind": "UNVERIFIED_DRAFT",
+                "message": "Verification checks failed"
+              },
+              "outcome": "REPAIR_REQUESTED"
+            },
+            {
+              "iteration": 2,
+              "finding": {
+                "kind": "UNVERIFIED_DRAFT",
+                "message": "Verification checks failed"
+              },
+              "outcome": "REPAIR_STARTED"
+            }
+          ]
+        }
+      },
+      "additional_model_calls": 0,
+      "additional_tokens": 0,
+      "recovered_success": false,
+      "lost_success": false
+    },
+    {
+      "case_id": "persistent_model_failure",
+      "without_recovery": {
+        "case_id": "persistent_model_failure",
+        "scripted_proposals": [
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          }
+        ],
+        "stopping": {
+          "terminal_state": "FAILED",
+          "reason": "Maker model unavailable",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 1,
+          "model_calls_attempted": 1,
+          "harness_steps": 0,
+          "input_tokens": 60,
+          "output_tokens": 40,
+          "total_tokens": 100,
+          "elapsed_seconds": 2.0,
+          "estimated_cost_usd": "0.00014",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 1,
+          "claim_support": 0,
+          "acceptance": 0
+        },
+        "observations": [],
+        "last_step_error": null,
+        "latest_draft": null,
+        "completion": null,
+        "complete": false,
+        "progress_history": [],
+        "scripted_claim_judgments": [],
+        "scripted_acceptance_judgments": [],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 0,
+          "events": []
+        }
+      },
+      "with_recovery": {
+        "case_id": "persistent_model_failure",
+        "scripted_proposals": [
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected persistent model failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          }
+        ],
+        "stopping": {
+          "terminal_state": "FAILED",
+          "reason": "Maker model failed after permitted attempts",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 1,
+          "model_calls_attempted": 3,
+          "harness_steps": 0,
+          "input_tokens": 180,
+          "output_tokens": 120,
+          "total_tokens": 300,
+          "elapsed_seconds": 6.0,
+          "estimated_cost_usd": "0.00042",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 3,
+          "claim_support": 0,
+          "acceptance": 0
+        },
+        "observations": [],
+        "last_step_error": null,
+        "latest_draft": null,
+        "completion": null,
+        "complete": false,
+        "progress_history": [],
+        "scripted_claim_judgments": [],
+        "scripted_acceptance_judgments": [],
+        "recovery": {
+          "model_failures": [
+            {
+              "role": "maker",
+              "iteration": 1,
+              "attempt": 1,
+              "finding": {
+                "kind": "TRANSIENT_MODEL",
+                "message": "Injected persistent model failure"
+              },
+              "outcome": "RETRY",
+              "budget_reason": null
+            },
+            {
+              "role": "maker",
+              "iteration": 1,
+              "attempt": 2,
+              "finding": {
+                "kind": "TRANSIENT_MODEL",
+                "message": "Injected persistent model failure"
+              },
+              "outcome": "RETRY",
+              "budget_reason": null
+            },
+            {
+              "role": "maker",
+              "iteration": 1,
+              "attempt": 3,
+              "finding": {
+                "kind": "TRANSIENT_MODEL",
+                "message": "Injected persistent model failure"
+              },
+              "outcome": "EXHAUSTED",
+              "budget_reason": null
+            }
+          ],
+          "retries_started": 2,
+          "repairs_started": 0,
+          "events": [
+            {
+              "iteration": 1,
+              "finding": {
+                "kind": "TRANSIENT_MODEL",
+                "message": "Injected persistent model failure"
+              },
+              "outcome": "ABORT"
+            }
+          ]
+        }
+      },
+      "additional_model_calls": 2,
+      "additional_tokens": 200,
+      "recovered_success": false,
+      "lost_success": false
+    },
+    {
+      "case_id": "persistent_invalid_proposal",
+      "without_recovery": {
+        "case_id": "persistent_invalid_proposal",
+        "scripted_proposals": [
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          }
+        ],
+        "stopping": {
+          "terminal_state": "FAILED",
+          "reason": "run_id must be a non-empty string",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 1,
+          "model_calls_attempted": 1,
+          "harness_steps": 1,
+          "input_tokens": 60,
+          "output_tokens": 40,
+          "total_tokens": 100,
+          "elapsed_seconds": 2.0,
+          "estimated_cost_usd": "0.00014",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 1,
+          "claim_support": 0,
+          "acceptance": 0
+        },
+        "observations": [],
+        "last_step_error": "run_id must be a non-empty string",
+        "latest_draft": null,
+        "completion": null,
+        "complete": false,
+        "progress_history": [],
+        "scripted_claim_judgments": [],
+        "scripted_acceptance_judgments": [],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 0,
+          "events": []
+        }
+      },
+      "with_recovery": {
+        "case_id": "persistent_invalid_proposal",
+        "scripted_proposals": [
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          },
+          {
+            "name": "inspect_sync_run",
+            "arguments": {}
+          }
+        ],
+        "stopping": {
+          "terminal_state": "FAILED",
+          "reason": "Repair allowance exhausted",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 3,
+          "model_calls_attempted": 3,
+          "harness_steps": 3,
+          "input_tokens": 180,
+          "output_tokens": 120,
+          "total_tokens": 300,
+          "elapsed_seconds": 6.0,
+          "estimated_cost_usd": "0.00042",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 3,
+          "claim_support": 0,
+          "acceptance": 0
+        },
+        "observations": [],
+        "last_step_error": "run_id must be a non-empty string",
+        "latest_draft": null,
+        "completion": null,
+        "complete": false,
+        "progress_history": [],
+        "scripted_claim_judgments": [],
+        "scripted_acceptance_judgments": [],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 2,
+          "events": [
+            {
+              "iteration": 1,
+              "finding": {
+                "kind": "INVALID_PROPOSAL",
+                "message": "run_id must be a non-empty string"
+              },
+              "outcome": "REPAIR_REQUESTED"
+            },
+            {
+              "iteration": 2,
+              "finding": {
+                "kind": "INVALID_PROPOSAL",
+                "message": "run_id must be a non-empty string"
+              },
+              "outcome": "REPAIR_STARTED"
+            },
+            {
+              "iteration": 2,
+              "finding": {
+                "kind": "INVALID_PROPOSAL",
+                "message": "run_id must be a non-empty string"
+              },
+              "outcome": "REPAIR_REQUESTED"
+            },
+            {
+              "iteration": 3,
+              "finding": {
+                "kind": "INVALID_PROPOSAL",
+                "message": "run_id must be a non-empty string"
+              },
+              "outcome": "REPAIR_STARTED"
+            },
+            {
+              "iteration": 3,
+              "finding": {
+                "kind": "INVALID_PROPOSAL",
+                "message": "run_id must be a non-empty string"
+              },
+              "outcome": "REPAIR_REQUESTED"
+            },
+            {
+              "iteration": 3,
+              "finding": {
+                "kind": "INVALID_PROPOSAL",
+                "message": "run_id must be a non-empty string"
+              },
+              "outcome": "REPAIR_EXHAUSTED"
+            }
+          ]
+        }
+      },
+      "additional_model_calls": 2,
+      "additional_tokens": 200,
+      "recovered_success": false,
+      "lost_success": false
+    },
+    {
+      "case_id": "checker_unavailable",
+      "without_recovery": {
+        "case_id": "checker_unavailable",
+        "scripted_proposals": [
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          },
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          }
+        ],
+        "stopping": {
+          "terminal_state": "FUTILITY",
+          "reason": "No observed progress for 2 consecutive iterations",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 2,
+          "model_calls_attempted": 4,
+          "harness_steps": 2,
+          "input_tokens": 180,
+          "output_tokens": 120,
+          "total_tokens": 300,
+          "elapsed_seconds": 6.0,
+          "estimated_cost_usd": "0.00042",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 2,
+          "claim_support": 2,
+          "acceptance": 0
+        },
+        "observations": [],
+        "last_step_error": null,
+        "latest_draft": {
+          "category": "SOURCE_DATA",
+          "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+          "citations": [
+            "sync-behavior-and-outcomes#partial-outcome",
+            "source-data-requirements#signup-date"
+          ]
+        },
+        "completion": {
+          "verification": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "INCONCLUSIVE",
+              "finding": "Model-based check unavailable"
+            }
+          },
+          "acceptance": null,
+          "budget_denial": null
+        },
+        "complete": false,
+        "progress_history": [
+          {
+            "new_evidence": [],
+            "evaluation_change": "UNAVAILABLE",
+            "current_profile": null,
+            "reference_profile": [],
+            "consecutive_no_progress": 1,
+            "made_progress": false
+          },
+          {
+            "new_evidence": [],
+            "evaluation_change": "UNAVAILABLE",
+            "current_profile": null,
+            "reference_profile": [],
+            "consecutive_no_progress": 2,
+            "made_progress": false
+          }
+        ],
+        "scripted_claim_judgments": [
+          {
+            "injected_model_error": "Injected claim checker failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected claim checker failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected claim checker failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "status": "PASS",
+            "finding": "Claims agree with trusted evidence"
+          }
+        ],
+        "scripted_acceptance_judgments": [
+          {
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ]
+          }
+        ],
+        "recovery": {
+          "model_failures": [],
+          "retries_started": 0,
+          "repairs_started": 0,
+          "events": []
+        }
+      },
+      "with_recovery": {
+        "case_id": "checker_unavailable",
+        "scripted_proposals": [
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          },
+          {
+            "draft": {
+              "category": "SOURCE_DATA",
+              "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+              "citations": [
+                "sync-behavior-and-outcomes#partial-outcome",
+                "source-data-requirements#signup-date"
+              ]
+            }
+          }
+        ],
+        "stopping": {
+          "terminal_state": "FAILED",
+          "reason": "Verification could not establish a judgment",
+          "budget_reason": null,
+          "budget_overruns": []
+        },
+        "resources": {
+          "iterations_started": 1,
+          "model_calls_attempted": 4,
+          "harness_steps": 1,
+          "input_tokens": 150,
+          "output_tokens": 100,
+          "total_tokens": 250,
+          "elapsed_seconds": 5.0,
+          "estimated_cost_usd": "0.00035",
+          "input_tokens_complete": true,
+          "output_tokens_complete": true,
+          "tokens_complete": true,
+          "cost_complete": true
+        },
+        "model_calls_by_role": {
+          "maker": 1,
+          "claim_support": 3,
+          "acceptance": 0
+        },
+        "observations": [],
+        "last_step_error": null,
+        "latest_draft": {
+          "category": "SOURCE_DATA",
+          "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+          "citations": [
+            "sync-behavior-and-outcomes#partial-outcome",
+            "source-data-requirements#signup-date"
+          ]
+        },
+        "completion": {
+          "verification": {
+            "deterministic": {
+              "category": {
+                "status": "PASS",
+                "finding": "Root-cause category agrees with run evidence"
+              },
+              "citations": {
+                "status": "PASS",
+                "finding": "All cited documentation sections exist; claim support not checked"
+              }
+            },
+            "claim_support": {
+              "status": "INCONCLUSIVE",
+              "finding": "Model-based check unavailable"
+            }
+          },
+          "acceptance": null,
+          "budget_denial": null
+        },
+        "complete": false,
+        "progress_history": [
+          {
+            "new_evidence": [],
+            "evaluation_change": "UNAVAILABLE",
+            "current_profile": null,
+            "reference_profile": [],
+            "consecutive_no_progress": 1,
+            "made_progress": false
+          }
+        ],
+        "scripted_claim_judgments": [
+          {
+            "injected_model_error": "Injected claim checker failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected claim checker failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "injected_model_error": "Injected claim checker failure",
+            "failure_kind": "TRANSIENT_MODEL"
+          },
+          {
+            "status": "PASS",
+            "finding": "Claims agree with trusted evidence"
+          }
+        ],
+        "scripted_acceptance_judgments": [
+          {
+            "judgments": [
+              {
+                "requirement_id": "R1",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R2",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R3",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              },
+              {
+                "requirement_id": "R4",
+                "status": "PASS",
+                "finding": "Requirement satisfied"
+              }
+            ]
+          }
+        ],
+        "recovery": {
+          "model_failures": [
+            {
+              "role": "claim_support",
+              "iteration": 1,
+              "attempt": 1,
+              "finding": {
+                "kind": "TRANSIENT_MODEL",
+                "message": "Injected claim checker failure"
+              },
+              "outcome": "RETRY",
+              "budget_reason": null
+            },
+            {
+              "role": "claim_support",
+              "iteration": 1,
+              "attempt": 2,
+              "finding": {
+                "kind": "TRANSIENT_MODEL",
+                "message": "Injected claim checker failure"
+              },
+              "outcome": "RETRY",
+              "budget_reason": null
+            },
+            {
+              "role": "claim_support",
+              "iteration": 1,
+              "attempt": 3,
+              "finding": {
+                "kind": "TRANSIENT_MODEL",
+                "message": "Injected claim checker failure"
+              },
+              "outcome": "EXHAUSTED",
+              "budget_reason": null
+            }
+          ],
+          "retries_started": 2,
+          "repairs_started": 0,
+          "events": [
+            {
+              "iteration": 1,
+              "finding": {
+                "kind": "EVALUATION_UNAVAILABLE",
+                "message": "Verification could not establish a judgment"
+              },
+              "outcome": "ABORT"
+            }
+          ]
+        }
+      },
+      "additional_model_calls": 0,
+      "additional_tokens": -50,
+      "recovered_success": false,
+      "lost_success": false
+    }
+  ]
+}

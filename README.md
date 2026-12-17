@@ -18,6 +18,8 @@ Throughout the book, we build and extend a support-desk agent for DataBridge, a 
 | 2 | [Your first loop](chapter-02/) |
 | 3 | [Loop architectures](chapter-03/) |
 | 4 | [Verification and self-correction](chapter-04/) |
+| 5 | [Stopping criteria](chapter-05/) |
+| 6 | [Humans in and around the loop](chapter-06/) |
 
 Each implementation chapter contains two directories:
 

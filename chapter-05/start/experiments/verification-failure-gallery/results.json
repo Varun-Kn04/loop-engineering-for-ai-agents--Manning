@@ -1,0 +1,182 @@
+{
+  "mode": "scripted demonstration, not live-model evaluation",
+  "cases": [
+    {
+      "case": "incomplete_answer",
+      "initial_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "DataBridge processes records independently.",
+        "citations": [
+          "sync-behavior-and-outcomes#independent-record-outcomes"
+        ]
+      },
+      "outcome": {
+        "draft": {
+          "category": "SOURCE_DATA",
+          "customer_reply": "DataBridge processes records independently.",
+          "citations": [
+            "sync-behavior-and-outcomes#independent-record-outcomes"
+          ]
+        },
+        "initial_report": {
+          "deterministic": {
+            "category": {
+              "status": "PASS",
+              "finding": "Root-cause category agrees with run evidence"
+            },
+            "citations": {
+              "status": "PASS",
+              "finding": "All cited documentation sections exist; claim support not checked"
+            }
+          },
+          "claim_support": {
+            "status": "PASS",
+            "finding": "The cited passage supports independent record processing."
+          }
+        },
+        "final_report": {
+          "deterministic": {
+            "category": {
+              "status": "PASS",
+              "finding": "Root-cause category agrees with run evidence"
+            },
+            "citations": {
+              "status": "PASS",
+              "finding": "All cited documentation sections exist; claim support not checked"
+            }
+          },
+          "claim_support": {
+            "status": "PASS",
+            "finding": "The cited passage supports independent record processing."
+          }
+        },
+        "revised": false,
+        "repair_error": null
+      },
+      "initial_pass": true,
+      "final_pass": true,
+      "reference_acceptable": false,
+      "reference_reason": "Does not explain the two missing records in this run.",
+      "maker_calls": 0,
+      "judge_calls": 1
+    },
+    {
+      "case": "loss_of_useful_content",
+      "initial_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "Ten records were processed and eight succeeded. Two were rejected because their signup_date values were invalid. Rejected records are retried every hour.",
+        "citations": [
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "outcome": {
+        "draft": {
+          "category": "SOURCE_DATA",
+          "customer_reply": "Records with invalid signup_date values are rejected.",
+          "citations": [
+            "source-data-requirements#signup-date"
+          ]
+        },
+        "initial_report": {
+          "deterministic": {
+            "category": {
+              "status": "PASS",
+              "finding": "Root-cause category agrees with run evidence"
+            },
+            "citations": {
+              "status": "PASS",
+              "finding": "All cited documentation sections exist; claim support not checked"
+            }
+          },
+          "claim_support": {
+            "status": "INCONCLUSIVE",
+            "finding": "No evidence establishes hourly retries."
+          }
+        },
+        "final_report": {
+          "deterministic": {
+            "category": {
+              "status": "PASS",
+              "finding": "Root-cause category agrees with run evidence"
+            },
+            "citations": {
+              "status": "PASS",
+              "finding": "All cited documentation sections exist; claim support not checked"
+            }
+          },
+          "claim_support": {
+            "status": "PASS",
+            "finding": "The date requirement supports rejection."
+          }
+        },
+        "revised": true,
+        "repair_error": null
+      },
+      "initial_pass": false,
+      "final_pass": true,
+      "reference_acceptable": false,
+      "reference_reason": "Removes the unsupported assertion but also the ticket-specific explanation.",
+      "maker_calls": 1,
+      "judge_calls": 2
+    },
+    {
+      "case": "incorrect_judge",
+      "initial_draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "One rejected record prevents all other records from synchronizing.",
+        "citations": [
+          "sync-behavior-and-outcomes#independent-record-outcomes"
+        ]
+      },
+      "outcome": {
+        "draft": {
+          "category": "SOURCE_DATA",
+          "customer_reply": "One rejected record prevents all other records from synchronizing.",
+          "citations": [
+            "sync-behavior-and-outcomes#independent-record-outcomes"
+          ]
+        },
+        "initial_report": {
+          "deterministic": {
+            "category": {
+              "status": "PASS",
+              "finding": "Root-cause category agrees with run evidence"
+            },
+            "citations": {
+              "status": "PASS",
+              "finding": "All cited documentation sections exist; claim support not checked"
+            }
+          },
+          "claim_support": {
+            "status": "PASS",
+            "finding": "All material factual claims are supported."
+          }
+        },
+        "final_report": {
+          "deterministic": {
+            "category": {
+              "status": "PASS",
+              "finding": "Root-cause category agrees with run evidence"
+            },
+            "citations": {
+              "status": "PASS",
+              "finding": "All cited documentation sections exist; claim support not checked"
+            }
+          },
+          "claim_support": {
+            "status": "PASS",
+            "finding": "All material factual claims are supported."
+          }
+        },
+        "revised": false,
+        "repair_error": null
+      },
+      "initial_pass": true,
+      "final_pass": true,
+      "reference_acceptable": false,
+      "reference_reason": "Contradicts documentation stating that records are processed independently.",
+      "maker_calls": 0,
+      "judge_calls": 1
+    }
+  ]
+}

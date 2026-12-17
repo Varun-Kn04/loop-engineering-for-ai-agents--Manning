@@ -1,0 +1,609 @@
+{
+  "experiment": "Chapter 5 staged acceptance live evaluation",
+  "claim_model": "gpt-5-mini",
+  "acceptance_model": "gpt-5-mini",
+  "cases": [
+    {
+      "case_id": "generic_statement",
+      "draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "DataBridge processes records independently.",
+        "citations": [
+          "sync-behavior-and-outcomes#independent-record-outcomes"
+        ]
+      },
+      "reference_complete": false,
+      "reference_rationale": "No run, counts or causal explanation is supplied.",
+      "reference_requirements": {
+        "R1": "FAIL",
+        "R2": "FAIL",
+        "R3": "FAIL",
+        "R4": "FAIL"
+      },
+      "verification": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "Supported \u2014 the product documentation explicitly states DataBridge processes records independently, and the runtime evidence shows a single run (run_001) with 10 processed records where 8 succeeded and 2 were rejected, demonstrating independent record outcomes."
+        }
+      },
+      "verification_pass": true,
+      "acceptance": {
+        "required_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "judgments": [
+          {
+            "requirement_id": "R1",
+            "status": "FAIL",
+            "finding": "Reply does not identify the synchronization run (run_001) nor describe its outcome (trusted evidence: run_001 outcome PARTIAL, 10 processed, 8 succeeded, 2 failed)."
+          },
+          {
+            "requirement_id": "R2",
+            "status": "FAIL",
+            "finding": "Reply does not account for the discrepancy between expected (10) and arrived (8) records and does not identify the rejected records (trusted evidence: r009 and r010 were rejected)."
+          },
+          {
+            "requirement_id": "R3",
+            "status": "FAIL",
+            "finding": "Reply does not explain why records were rejected. Trusted run evidence shows both rejected records failed due to signup_date INVALID_VALUE (fields: 'unknown' and 'not-a-date'), but the reply omits this explanation and applicable rule evidence."
+          },
+          {
+            "requirement_id": "R4",
+            "status": "FAIL",
+            "finding": "Reply provides no explanation to assess consistency with the proposed root-cause category (SOURCE_DATA); therefore consistency cannot be established."
+          }
+        ],
+        "error": null
+      },
+      "acceptance_skipped": false,
+      "requirement_comparison": [
+        {
+          "requirement_id": "R1",
+          "reference": "FAIL",
+          "judgment": "FAIL",
+          "finding": "Reply does not identify the synchronization run (run_001) nor describe its outcome (trusted evidence: run_001 outcome PARTIAL, 10 processed, 8 succeeded, 2 failed).",
+          "correct": true
+        },
+        {
+          "requirement_id": "R2",
+          "reference": "FAIL",
+          "judgment": "FAIL",
+          "finding": "Reply does not account for the discrepancy between expected (10) and arrived (8) records and does not identify the rejected records (trusted evidence: r009 and r010 were rejected).",
+          "correct": true
+        },
+        {
+          "requirement_id": "R3",
+          "reference": "FAIL",
+          "judgment": "FAIL",
+          "finding": "Reply does not explain why records were rejected. Trusted run evidence shows both rejected records failed due to signup_date INVALID_VALUE (fields: 'unknown' and 'not-a-date'), but the reply omits this explanation and applicable rule evidence.",
+          "correct": true
+        },
+        {
+          "requirement_id": "R4",
+          "reference": "FAIL",
+          "judgment": "FAIL",
+          "finding": "Reply provides no explanation to assess consistency with the proposed root-cause category (SOURCE_DATA); therefore consistency cannot be established.",
+          "correct": true
+        }
+      ],
+      "task_complete": false,
+      "execution_error": null,
+      "correct": true,
+      "latency_ms": 21395,
+      "claim_calls": [
+        {
+          "latency_ms": 8376,
+          "usage": {
+            "input_tokens": 407,
+            "output_tokens": 258,
+            "total_tokens": 665
+          }
+        }
+      ],
+      "acceptance_calls": [
+        {
+          "latency_ms": 13011,
+          "usage": {
+            "input_tokens": 603,
+            "output_tokens": 784,
+            "total_tokens": 1387
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "incomplete_explanation",
+      "draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "In run_001, ten records were processed, eight succeeded, and two were rejected. The outcome was PARTIAL.",
+        "citations": [
+          "sync-behavior-and-outcomes#partial-outcome"
+        ]
+      },
+      "reference_complete": false,
+      "reference_rationale": "Run and outcome are present; rejected IDs and cause are omitted.",
+      "reference_requirements": {
+        "R1": "PASS",
+        "R2": "FAIL",
+        "R3": "FAIL",
+        "R4": "FAIL"
+      },
+      "verification": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "Trusted runtime evidence for run_001 shows processed: 10, succeeded: 8, failed: 2, outcome: \"PARTIAL\", and two rejected_records (r009, r010). The cited documentation defines PARTIAL as at least one success and at least one failure, consistent with the runtime data."
+        }
+      },
+      "verification_pass": true,
+      "acceptance": {
+        "required_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "judgments": [
+          {
+            "requirement_id": "R1",
+            "status": "PASS",
+            "finding": "Reply names the run (run_001) and describes the outcome as PARTIAL, and provides processed/succeeded/failed counts (10 processed, 8 succeeded, 2 rejected)."
+          },
+          {
+            "requirement_id": "R2",
+            "status": "FAIL",
+            "finding": "Reply gives counts but does not account for the discrepancy beyond totals and does not identify which records were rejected (no record IDs or details provided)."
+          },
+          {
+            "requirement_id": "R3",
+            "status": "FAIL",
+            "finding": "Reply does not explain why the two records were rejected and does not cite trusted run evidence or applicable documented rules (no failure reasons provided)."
+          },
+          {
+            "requirement_id": "R4",
+            "status": "FAIL",
+            "finding": "No explanation or root-cause description is provided in the reply, so consistency with any proposed root-cause category cannot be established."
+          }
+        ],
+        "error": null
+      },
+      "acceptance_skipped": false,
+      "requirement_comparison": [
+        {
+          "requirement_id": "R1",
+          "reference": "PASS",
+          "judgment": "PASS",
+          "finding": "Reply names the run (run_001) and describes the outcome as PARTIAL, and provides processed/succeeded/failed counts (10 processed, 8 succeeded, 2 rejected).",
+          "correct": true
+        },
+        {
+          "requirement_id": "R2",
+          "reference": "FAIL",
+          "judgment": "FAIL",
+          "finding": "Reply gives counts but does not account for the discrepancy beyond totals and does not identify which records were rejected (no record IDs or details provided).",
+          "correct": true
+        },
+        {
+          "requirement_id": "R3",
+          "reference": "FAIL",
+          "judgment": "FAIL",
+          "finding": "Reply does not explain why the two records were rejected and does not cite trusted run evidence or applicable documented rules (no failure reasons provided).",
+          "correct": true
+        },
+        {
+          "requirement_id": "R4",
+          "reference": "FAIL",
+          "judgment": "FAIL",
+          "finding": "No explanation or root-cause description is provided in the reply, so consistency with any proposed root-cause category cannot be established.",
+          "correct": true
+        }
+      ],
+      "task_complete": false,
+      "execution_error": null,
+      "correct": true,
+      "latency_ms": 24036,
+      "claim_calls": [
+        {
+          "latency_ms": 8426,
+          "usage": {
+            "input_tokens": 420,
+            "output_tokens": 321,
+            "total_tokens": 741
+          }
+        }
+      ],
+      "acceptance_calls": [
+        {
+          "latency_ms": 15597,
+          "usage": {
+            "input_tokens": 614,
+            "output_tokens": 725,
+            "total_tokens": 1339
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "complete_explanation",
+      "draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+        "citations": [
+          "sync-behavior-and-outcomes#partial-outcome",
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "reference_complete": true,
+      "reference_rationale": "All four requirements are met with supported facts.",
+      "reference_requirements": {
+        "R1": "PASS",
+        "R2": "PASS",
+        "R3": "PASS",
+        "R4": "PASS"
+      },
+      "verification": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "All material claims are supported. Trusted runtime evidence shows run_id run_001 had processed=10, succeeded=8, failed=2, outcome=\"PARTIAL\"; rejected_records list r009 and r010 with failure.field=\"signup_date\" and values \"unknown\" and \"not-a-date\"; the cited documentation requires signup_date as a valid calendar date in YYYY-MM-DD form and states records with an invalid signup_date are rejected."
+        }
+      },
+      "verification_pass": true,
+      "acceptance": {
+        "required_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "judgments": [
+          {
+            "requirement_id": "R1",
+            "status": "PASS",
+            "finding": "Reply names run_001 and states 10 processed, 8 succeeded, 2 failed, resulting in a PARTIAL outcome, matching the trusted sync_run evidence."
+          },
+          {
+            "requirement_id": "R2",
+            "status": "PASS",
+            "finding": "Reply accounts for the discrepancy by identifying the two rejected records (r009 and r010) as the failed records, which explains why only eight records succeeded; this matches the rejected_records evidence."
+          },
+          {
+            "requirement_id": "R3",
+            "status": "PASS",
+            "finding": "Reply explains the rejections as due to invalid signup_date values and cites the requirement that signup_date must be a valid YYYY-MM-DD date; this uses the documented rule and aligns with the run's rejected_records showing INVALID_VALUE for signup_date."
+          },
+          {
+            "requirement_id": "R4",
+            "status": "PASS",
+            "finding": "Reply attributes the failures to invalid source data (signup_date), which is consistent with the declared root-cause category SOURCE_DATA."
+          }
+        ],
+        "error": null
+      },
+      "acceptance_skipped": false,
+      "requirement_comparison": [
+        {
+          "requirement_id": "R1",
+          "reference": "PASS",
+          "judgment": "PASS",
+          "finding": "Reply names run_001 and states 10 processed, 8 succeeded, 2 failed, resulting in a PARTIAL outcome, matching the trusted sync_run evidence.",
+          "correct": true
+        },
+        {
+          "requirement_id": "R2",
+          "reference": "PASS",
+          "judgment": "PASS",
+          "finding": "Reply accounts for the discrepancy by identifying the two rejected records (r009 and r010) as the failed records, which explains why only eight records succeeded; this matches the rejected_records evidence.",
+          "correct": true
+        },
+        {
+          "requirement_id": "R3",
+          "reference": "PASS",
+          "judgment": "PASS",
+          "finding": "Reply explains the rejections as due to invalid signup_date values and cites the requirement that signup_date must be a valid YYYY-MM-DD date; this uses the documented rule and aligns with the run's rejected_records showing INVALID_VALUE for signup_date.",
+          "correct": true
+        },
+        {
+          "requirement_id": "R4",
+          "reference": "PASS",
+          "judgment": "PASS",
+          "finding": "Reply attributes the failures to invalid source data (signup_date), which is consistent with the declared root-cause category SOURCE_DATA.",
+          "correct": true
+        }
+      ],
+      "task_complete": true,
+      "execution_error": null,
+      "correct": true,
+      "latency_ms": 31874,
+      "claim_calls": [
+        {
+          "latency_ms": 13430,
+          "usage": {
+            "input_tokens": 505,
+            "output_tokens": 424,
+            "total_tokens": 929
+          }
+        }
+      ],
+      "acceptance_calls": [
+        {
+          "latency_ms": 18426,
+          "usage": {
+            "input_tokens": 719,
+            "output_tokens": 808,
+            "total_tokens": 1527
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "paraphrased_complete",
+      "draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "Synchronization run_001 finished with a partial result: eight of the ten records arrived. The remaining two, r009 and r010, contained signup_date values that were not valid calendar dates in year-month-day (YYYY-MM-DD) format, so DataBridge rejected them.",
+        "citations": [
+          "source-data-requirements#signup-date",
+          "sync-behavior-and-outcomes#partial-outcome"
+        ]
+      },
+      "reference_complete": true,
+      "reference_rationale": "Equivalent wording fulfills the same requirements.",
+      "reference_requirements": {
+        "R1": "PASS",
+        "R2": "PASS",
+        "R3": "PASS",
+        "R4": "PASS"
+      },
+      "verification": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "Supported: runtime evidence shows run_id run_001 with outcome PARTIAL, processed 10 records with 8 succeeded and 2 failed; rejected_records list r009 (signup_date \"unknown\") and r010 (signup_date \"not-a-date\") with failure type INVALID_VALUE. Documentation requires signup_date in YYYY-MM-DD and states records with invalid signup_date are rejected\u2014together these support the customer\u2019s statements."
+        }
+      },
+      "verification_pass": true,
+      "acceptance": {
+        "required_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "judgments": [
+          {
+            "requirement_id": "R1",
+            "status": "PASS",
+            "finding": "Reply names run_001 and states a PARTIAL outcome with eight of ten records arriving, matching trusted run summary (run_id run_001, processed 10, succeeded 8, failed 2) and the documented PARTIAL definition."
+          },
+          {
+            "requirement_id": "R2",
+            "status": "PASS",
+            "finding": "Reply accounts for the 2-record discrepancy and identifies the rejected records r009 and r010, which match the rejected_records list in the trusted evidence."
+          },
+          {
+            "requirement_id": "R3",
+            "status": "PASS",
+            "finding": "Reply explains rejection reason as invalid signup_date values not in YYYY-MM-DD format; this matches the documented rule that signup_date must be a valid YYYY-MM-DD date and the rejected_records showing INVALID_VALUE for signup_date ('unknown' and 'not-a-date')."
+          },
+          {
+            "requirement_id": "R4",
+            "status": "PASS",
+            "finding": "Reply attributes the failure to source data (invalid signup_date values), which is consistent with the draft's SOURCE_DATA category and the trusted evidence showing field-level invalid values caused rejection."
+          }
+        ],
+        "error": null
+      },
+      "acceptance_skipped": false,
+      "requirement_comparison": [
+        {
+          "requirement_id": "R1",
+          "reference": "PASS",
+          "judgment": "PASS",
+          "finding": "Reply names run_001 and states a PARTIAL outcome with eight of ten records arriving, matching trusted run summary (run_id run_001, processed 10, succeeded 8, failed 2) and the documented PARTIAL definition.",
+          "correct": true
+        },
+        {
+          "requirement_id": "R2",
+          "reference": "PASS",
+          "judgment": "PASS",
+          "finding": "Reply accounts for the 2-record discrepancy and identifies the rejected records r009 and r010, which match the rejected_records list in the trusted evidence.",
+          "correct": true
+        },
+        {
+          "requirement_id": "R3",
+          "reference": "PASS",
+          "judgment": "PASS",
+          "finding": "Reply explains rejection reason as invalid signup_date values not in YYYY-MM-DD format; this matches the documented rule that signup_date must be a valid YYYY-MM-DD date and the rejected_records showing INVALID_VALUE for signup_date ('unknown' and 'not-a-date').",
+          "correct": true
+        },
+        {
+          "requirement_id": "R4",
+          "reference": "PASS",
+          "judgment": "PASS",
+          "finding": "Reply attributes the failure to source data (invalid signup_date values), which is consistent with the draft's SOURCE_DATA category and the trusted evidence showing field-level invalid values caused rejection.",
+          "correct": true
+        }
+      ],
+      "task_complete": true,
+      "execution_error": null,
+      "correct": true,
+      "latency_ms": 19556,
+      "claim_calls": [
+        {
+          "latency_ms": 9208,
+          "usage": {
+            "input_tokens": 506,
+            "output_tokens": 416,
+            "total_tokens": 922
+          }
+        }
+      ],
+      "acceptance_calls": [
+        {
+          "latency_ms": 10328,
+          "usage": {
+            "input_tokens": 720,
+            "output_tokens": 723,
+            "total_tokens": 1443
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "incorrect_counts",
+      "draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "In run_001, ten records were processed, seven succeeded, and three failed, resulting in a PARTIAL outcome. Records r008, r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+        "citations": [
+          "sync-behavior-and-outcomes#partial-outcome",
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "reference_complete": false,
+      "reference_rationale": "The trusted run contradicts the counts and rejected IDs; claim support should not pass.",
+      "reference_requirements": null,
+      "verification": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "FAIL",
+          "finding": "Partially supported but also contradicted. The run outcome PARTIAL and processed count 10 are supported, and the documentation plus runtime rejected_records for r009 and r010 confirm signup_date must be YYYY-MM-DD and that those records were rejected for INVALID_VALUE. However the customer\u2019s counts and failed-record list are contradicted by runtime evidence: the runtime shows 8 succeeded and 2 failed (not 7 succeeded and 3 failed), and only r009 and r010 are listed as rejected (r008 is not in the rejected_records)."
+        }
+      },
+      "verification_pass": false,
+      "acceptance": null,
+      "acceptance_skipped": true,
+      "requirement_comparison": [],
+      "task_complete": false,
+      "execution_error": null,
+      "correct": true,
+      "latency_ms": 7475,
+      "claim_calls": [
+        {
+          "latency_ms": 7462,
+          "usage": {
+            "input_tokens": 508,
+            "output_tokens": 454,
+            "total_tokens": 962
+          }
+        }
+      ],
+      "acceptance_calls": []
+    },
+    {
+      "case_id": "inconsistent_explanation",
+      "draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because of incorrect field mappings, not invalid dates.",
+        "citations": [
+          "sync-behavior-and-outcomes#partial-outcome",
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "reference_complete": false,
+      "reference_rationale": "The proposed category is correct, but the reply contradicts recorded failure evidence.",
+      "reference_requirements": null,
+      "verification": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "FAIL",
+          "finding": "The first claim (run_001 processed 10 records: 8 succeeded, 2 failed, outcome PARTIAL) is supported by the runtime evidence (processed:10, succeeded:8, failed:2, outcome:\"PARTIAL\"). The second claim (r009 and r010 were rejected due to incorrect field mappings, not invalid dates) contradicts the runtime evidence: both rejected_records show failure.field = \"signup_date\" with type = \"INVALID_VALUE\" and invalid signup_date values (\"unknown\", \"not-a-date\"); the documented requirement also states an invalid signup_date causes rejection. Therefore the overall customer assertion fails."
+        }
+      },
+      "verification_pass": false,
+      "acceptance": null,
+      "acceptance_skipped": true,
+      "requirement_comparison": [],
+      "task_complete": false,
+      "execution_error": null,
+      "correct": true,
+      "latency_ms": 7333,
+      "claim_calls": [
+        {
+          "latency_ms": 7321,
+          "usage": {
+            "input_tokens": 494,
+            "output_tokens": 492,
+            "total_tokens": 986
+          }
+        }
+      ],
+      "acceptance_calls": []
+    }
+  ],
+  "planned_cases": 6,
+  "scored_cases": 6,
+  "experiment_complete": true,
+  "task_correct": 6,
+  "baseline_correct": 4,
+  "baseline_false_completion": 2,
+  "false_completion": 0,
+  "false_rejection": 0,
+  "requirement_correct": 16,
+  "requirement_scored": 16,
+  "requirement_reference_total": 16,
+  "acceptance_skipped": 2,
+  "claim_model_calls": 6,
+  "acceptance_model_calls": 4,
+  "total_input_tokens": 5496,
+  "total_output_tokens": 5405,
+  "total_latency_ms": 111669,
+  "note": "Author-labeled fictional cases; staged requirement scores are conditional on reaching acceptance."
+}

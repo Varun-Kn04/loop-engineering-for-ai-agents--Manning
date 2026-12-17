@@ -1,0 +1,6 @@
+{
+  "ticket_id": "DB-002",
+  "customer_scope": "customer_acme",
+  "customer_request": "Correct the missing signup_date mapping in run_002 using the source signup_date field and synchronize both rejected records.",
+  "sync_run_id": "run_002"
+}

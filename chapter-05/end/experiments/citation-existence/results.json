@@ -1,0 +1,31 @@
+{
+  "experiment": "citation existence versus claim support",
+  "model": "none (deterministic code)",
+  "cases": [
+    {
+      "case": "existing_relevant",
+      "citation": "source-data-requirements#signup-date",
+      "lookup": "FOUND",
+      "existence_verification": "PASS",
+      "reference_support_label": "SUPPORTED_BY_SECTION",
+      "claim_support_checked_by_runtime": false
+    },
+    {
+      "case": "missing_section",
+      "citation": "source-data-requirements#not-a-section",
+      "lookup": "MISSING",
+      "existence_verification": "FAIL",
+      "reference_support_label": "NO_SECTION",
+      "claim_support_checked_by_runtime": false
+    },
+    {
+      "case": "existing_irrelevant",
+      "citation": "sync-behavior-and-outcomes#partial-outcome",
+      "lookup": "FOUND",
+      "existence_verification": "PASS",
+      "reference_support_label": "NOT_SUPPORTED_BY_SECTION",
+      "claim_support_checked_by_runtime": false
+    }
+  ],
+  "limitation": "Reference support labels are author-specified, not model or deterministic verifier outputs."
+}

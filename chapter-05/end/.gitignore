@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local environment configuration
+.env
+.env.*
+
+# Locally generated live experiment results (chapter root only)
+/claim-support-live-results*.json
+/live-correction-*-results.json
+
+# Chapter 5: locally generated live acceptance results
+/acceptance-live-results*.json

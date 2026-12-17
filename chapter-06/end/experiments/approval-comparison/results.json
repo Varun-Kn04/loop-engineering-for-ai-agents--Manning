@@ -1,0 +1,70 @@
+{
+  "experiment": "approval_comparison",
+  "section": "6.2",
+  "provenance": {
+    "kind": "transcribed_local_run_results",
+    "experiment_introduction_commit": "70014ea",
+    "final_validation_date": "2026-12-15",
+    "independent_execution": false,
+    "notes": "The partial repair establishes a valid mapping, but r201 fails DATA_VALIDATION and r202 succeeds. The deterministic repair check rejects the draft before either model-based checker runs. Rejected and unavailable approval both stop with FAILED; the recorded approval decision distinguishes them. The partial repair exhausts the iteration budget."
+  },
+  "model_call_order": [
+    "maker",
+    "claim",
+    "acceptance"
+  ],
+  "scenarios": [
+    {
+      "scenario": "approved",
+      "repair_executed": true,
+      "records_synchronized": 2,
+      "repair_check": "PASS",
+      "terminal_state": "SUCCESS",
+      "iterations": 3,
+      "model_calls": [
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "rejected",
+      "repair_executed": false,
+      "records_synchronized": 0,
+      "repair_check": "NOT_RUN",
+      "terminal_state": "FAILED",
+      "iterations": 2,
+      "model_calls": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "unavailable",
+      "repair_executed": false,
+      "records_synchronized": 0,
+      "repair_check": "NOT_RUN",
+      "terminal_state": "FAILED",
+      "iterations": 2,
+      "model_calls": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "approved_partial_repair",
+      "repair_executed": true,
+      "records_synchronized": 1,
+      "repair_check": "FAIL",
+      "terminal_state": "BUDGET_EXHAUSTED",
+      "iterations": 3,
+      "model_calls": [
+        3,
+        0,
+        0
+      ]
+    }
+  ]
+}

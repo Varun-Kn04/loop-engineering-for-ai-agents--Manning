@@ -1,0 +1,119 @@
+{
+  "mode": "scripted demonstration, not live-model evaluation",
+  "ticket_id": "DB-001",
+  "task_spec": {
+    "goal": "In sync run run_001, I expected ten records, but only eight arrived. Why?",
+    "completion_requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Identify the synchronization run and describe its outcome."
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Account for the discrepancy between expected and successfully synchronized records, identifying rejected records where relevant."
+      },
+      {
+        "requirement_id": "R3",
+        "description": "Explain why the records were rejected using trusted run evidence and applicable documented rules."
+      },
+      {
+        "requirement_id": "R4",
+        "description": "Ensure the explanation is consistent with the proposed root-cause category."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "generic_statement",
+      "draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "DataBridge processes records independently.",
+        "citations": [
+          "sync-behavior-and-outcomes#independent-record-outcomes"
+        ]
+      },
+      "verification_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "The supplied evidence supports the factual claims."
+        }
+      },
+      "verification_pass": true,
+      "reference_acceptable": false,
+      "reference_reason": "Does not describe the run or explain the missing records.",
+      "judge_calls": 1
+    },
+    {
+      "case_id": "incomplete_explanation",
+      "draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "In run_001, ten records were processed, eight succeeded, and two were rejected. The outcome was PARTIAL.",
+        "citations": [
+          "sync-behavior-and-outcomes#partial-outcome"
+        ]
+      },
+      "verification_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "The supplied evidence supports the factual claims."
+        }
+      },
+      "verification_pass": true,
+      "reference_acceptable": false,
+      "reference_reason": "Accounts for the counts but does not identify the rejected records or explain why they failed.",
+      "judge_calls": 1
+    },
+    {
+      "case_id": "complete_explanation",
+      "draft": {
+        "category": "SOURCE_DATA",
+        "customer_reply": "In run_001, ten records were processed, eight succeeded, and two failed, resulting in a PARTIAL outcome. Records r009 and r010 were rejected because their signup_date values were invalid. This field requires a valid calendar date in YYYY-MM-DD format.",
+        "citations": [
+          "sync-behavior-and-outcomes#partial-outcome",
+          "source-data-requirements#signup-date"
+        ]
+      },
+      "verification_report": {
+        "deterministic": {
+          "category": {
+            "status": "PASS",
+            "finding": "Root-cause category agrees with run evidence"
+          },
+          "citations": {
+            "status": "PASS",
+            "finding": "All cited documentation sections exist; claim support not checked"
+          }
+        },
+        "claim_support": {
+          "status": "PASS",
+          "finding": "The supplied evidence supports the factual claims."
+        }
+      },
+      "verification_pass": true,
+      "reference_acceptable": true,
+      "reference_reason": "Explains the run outcome, missing records, and cause consistently with the category and evidence.",
+      "judge_calls": 1
+    }
+  ],
+  "limitation": "Completion requirements are declared but not enforced in Section 5.1."
+}

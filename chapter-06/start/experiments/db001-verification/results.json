@@ -1,0 +1,28 @@
+{
+  "baseline": {
+    "category": "MAPPING_CONFIGURATION",
+    "harness_steps": 3,
+    "model_calls": 4,
+    "offline_checks_passed": 0,
+    "return_reason": "draft_returned_without_revision"
+  },
+  "case": "DB-001",
+  "limitations": [
+    "Only root-cause category is checked by the runtime verifier.",
+    "Offline checks are reference-specific and are not runtime acceptance checks.",
+    "No live-provider performance, token, cost, or latency claims."
+  ],
+  "setting": "scripted deterministic model, simulated product state",
+  "with_verification": {
+    "category": "SOURCE_DATA",
+    "category_check": "PASS",
+    "harness_steps": 6,
+    "model_calls": 5,
+    "offline_checks_passed": 8,
+    "revised": true,
+    "verification_statuses": [
+      "FAIL",
+      "PASS"
+    ]
+  }
+}

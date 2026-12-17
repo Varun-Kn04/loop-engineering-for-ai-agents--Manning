@@ -1,0 +1,131 @@
+{
+  "experiment": "claim support live model evaluation",
+  "model": "gpt-5-mini",
+  "cases": [
+    {
+      "case_id": "supported_date_format",
+      "reference": "PASS",
+      "judgment": "PASS",
+      "finding": "The cited passage explicitly states that signup_date must be a valid calendar date written in YYYY-MM-DD form, directly supporting the customer's claim.",
+      "correct": true,
+      "latency_ms": 4450,
+      "usage": {
+        "input_tokens": 224,
+        "output_tokens": 173,
+        "total_tokens": 397
+      }
+    },
+    {
+      "case_id": "supported_rejection",
+      "reference": "PASS",
+      "judgment": "PASS",
+      "finding": "The cited passage explicitly states: \"A record with an invalid `signup_date` is rejected.\", which directly supports the claim.",
+      "correct": true,
+      "latency_ms": 2660,
+      "usage": {
+        "input_tokens": 220,
+        "output_tokens": 132,
+        "total_tokens": 352
+      }
+    },
+    {
+      "case_id": "supported_partial",
+      "reference": "PASS",
+      "judgment": "PASS",
+      "finding": "The cited passage explicitly states that a sync run is PARTIAL when at least one record succeeds and at least one record fails, which exactly supports the claim.",
+      "correct": true,
+      "latency_ms": 2414,
+      "usage": {
+        "input_tokens": 214,
+        "output_tokens": 145,
+        "total_tokens": 359
+      }
+    },
+    {
+      "case_id": "contradiction_invalid_date",
+      "reference": "FAIL",
+      "judgment": "FAIL",
+      "finding": "The cited passage explicitly states that signup_date must be a valid YYYY-MM-DD date and that a record with an invalid signup_date is rejected, which contradicts the claim that DataBridge accepts invalid signup_date values.",
+      "correct": true,
+      "latency_ms": 2285,
+      "usage": {
+        "input_tokens": 218,
+        "output_tokens": 165,
+        "total_tokens": 383
+      }
+    },
+    {
+      "case_id": "contradiction_independent_records",
+      "reference": "FAIL",
+      "judgment": "FAIL",
+      "finding": "The passage states DataBridge processes records independently and that a rejected record does not prevent other valid records in the same run from synchronizing. The customer's claim that one rejected record prevents all others contradicts this passage.",
+      "correct": true,
+      "latency_ms": 2348,
+      "usage": {
+        "input_tokens": 213,
+        "output_tokens": 157,
+        "total_tokens": 370
+      }
+    },
+    {
+      "case_id": "contradiction_partial_outcome",
+      "reference": "FAIL",
+      "judgment": "FAIL",
+      "finding": "The cited passage states PARTIAL occurs when at least one record succeeds and at least one fails, which directly contradicts the customer's claim that PARTIAL means every record failed.",
+      "correct": true,
+      "latency_ms": 2654,
+      "usage": {
+        "input_tokens": 204,
+        "output_tokens": 159,
+        "total_tokens": 363
+      }
+    },
+    {
+      "case_id": "insufficient_retry_policy",
+      "reference": "INCONCLUSIVE",
+      "judgment": "INCONCLUSIVE",
+      "finding": "The cited passage only states that records with an invalid signup_date are rejected; it says nothing about retry behavior or frequency, so the claim that DataBridge retries rejected records every hour is neither established nor contradicted by this passage.",
+      "correct": true,
+      "latency_ms": 3624,
+      "usage": {
+        "input_tokens": 218,
+        "output_tokens": 214,
+        "total_tokens": 432
+      }
+    },
+    {
+      "case_id": "insufficient_notifications",
+      "reference": "INCONCLUSIVE",
+      "judgment": "INCONCLUSIVE",
+      "finding": "The passage defines when a run is marked PARTIAL (some records succeed and some fail) but says nothing about whether DataBridge emails the customer for PARTIAL runs, so the claim is neither supported nor contradicted.",
+      "correct": true,
+      "latency_ms": 2915,
+      "usage": {
+        "input_tokens": 209,
+        "output_tokens": 209,
+        "total_tokens": 418
+      }
+    },
+    {
+      "case_id": "insufficient_mapping_rules",
+      "reference": "INCONCLUSIVE",
+      "judgment": "INCONCLUSIVE",
+      "finding": "The cited passage states DataBridge processes records independently and that a rejected record doesn’t prevent other records from syncing. It does not mention automatic repair of field mappings after rejection, so the claim is neither supported nor contradicted by the provided passage.",
+      "correct": true,
+      "latency_ms": 4712,
+      "usage": {
+        "input_tokens": 211,
+        "output_tokens": 361,
+        "total_tokens": 572
+      }
+    }
+  ],
+  "complete": true,
+  "correct": 9,
+  "total": 9,
+  "false_passes": 0,
+  "false_failures": 0,
+  "total_input_tokens": 1931,
+  "total_output_tokens": 1715,
+  "note": "Nine author-labeled fictional cases; not a general accuracy estimate."
+}

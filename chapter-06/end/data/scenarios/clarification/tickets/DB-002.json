@@ -1,0 +1,6 @@
+{
+  "ticket_id": "DB-002",
+  "customer_scope": "customer_acme",
+  "customer_request": "Neither record arrived in run_002. Explain the mapping failure and recommend which source date field should map to the destination signup_date.",
+  "sync_run_id": "run_002"
+}
